@@ -1,0 +1,21 @@
+[
+  {
+    "id": 1,
+    "username": "suraj",
+    "password": "suraj",
+    "is_admin": 1,
+    "refral": "ADMIN2025"
+  },
+  {
+    "id": 2,
+    "is_admin": 0,
+    "username": "suraj",
+    "password": "suraj12"
+  },
+  {
+    "id": 3,
+    "is_admin": 0,
+    "username": "amit",
+    "password": "suraj12"
+  }
+]

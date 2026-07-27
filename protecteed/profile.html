@@ -1,0 +1,218 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; padding: 40px; display: flex; justify-content: center; }
+        .card { background: white; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        h2 { color: #1e293b; margin-bottom: 10px; }
+        p { color: #64748b; margin-bottom: 8px; font-size: 15px; }
+        span { font-weight: 600; color: #1e293b; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="profileCard">
+        <h2>Loading profile...</h2>
+    </div>
+
+    <script>
+        // 1. URL se ID nikalne ka tarika (jaise /profile/1 se '1' nikalna)
+        const pathSegments = window.location.pathname.split('/');
+        const userId = pathSegments[pathSegments.length - 1];
+
+        // 2. Backend API se us ID ka data fetch karna
+        fetch(`/profile/${userId}`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("User not found");
+                }
+                return response.json();
+            })
+            .then(user => {
+                // 3. Data milne ke baad HTML ko update kar dena
+                const card = document.getElementById('profileCard');
+                card.innerHTML = `
+                    <h2>${user.name}</h2>
+                    <p>Role: <span>${user.role}</span></p>
+                    <p>Email: <span>${user.email}</span></p>
+                    <p>Phone: <span>${user.phone}</span></p>
+                    <p>Location: <span>${user.location}</span></p>
+                `;
+            })
+            .catch(error => {
+                document.getElementById('profileCard').innerHTML = `<h2 style="color: red;">User not found!</h2>`;
+            });
+    </script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - CRM</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg-main: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .profile-card {
+            background-color: var(--surface);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .profile-header-bg {
+            height: 120px;
+            background: linear-gradient(135deg, #4f46e5, #818cf8);
+        }
+
+        .profile-body {
+            padding: 0 32px 32px 32px;
+            position: relative;
+            text-align: center;
+        }
+
+        .profile-avatar-large {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -45px auto 16px auto;
+            border: 4px solid var(--surface);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .profile-name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-role-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background-color: #eef2ff;
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            text-align: left;
+            margin-bottom: 24px;
+            background-color: #f8fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .detail-item label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+
+        .detail-item span {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 24px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="profile-header-bg"></div>
+        <div class="profile-body">
+            <div class="profile-avatar-large">JD</div>
+            <div class="profile-name">John Doe</div>
+            <div class="profile-role-badge">System Administrator</div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <span>john.doe@apex CRM.com</span>
+                </div>
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="detail-item">
+                    <label>Department</label>
+                    <span>Sales & Operations</span>
+                </div>
+                <div class="detail-item">
+                    <label>Location</label>
+                    <span>Mumbai, India</span>
+                </div>
+            </div>
+
+            <!-- Home page wapas jaane ka link -->
+            <a href="index.html" class="btn-back">← Back to Dashboard</a>
+        </div>
+    </div>
+
+</body>
+</html>
